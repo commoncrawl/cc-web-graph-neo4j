@@ -95,11 +95,12 @@ However, the loaded database is about 2.5-3 times the dump size, and this may in
 
 ### Download
 
+The dumps are very large and we recommend to use the [huggingface hub CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli).
+
 #### Domain Web Graph
 
 ```
-wget https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-system.dump
-wget https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-neo4j.dump
+hf download --repo-type dataset commoncrawl/web-graph-testing-v1 --include "cc-main-2025-oct-nov-dec-domain*"
 ```
 
 or from inside AWS:
@@ -112,8 +113,7 @@ s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-n
 #### Host Web Graph
 
 ```
-wget https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-system.dump
-wget https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-neo4j.dump
+hf download --repo-type dataset commoncrawl/web-graph-testing-v1 --include "cc-main-2025-oct-nov-dec-host*"
 ```
 
 or from inside AWS:
