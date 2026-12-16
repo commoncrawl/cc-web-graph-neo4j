@@ -137,27 +137,6 @@ aws s3 cp s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-de
 aws s3 cp s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-neo4j.dump data/import/neo4j.dump
 ```
 
-#### Over HTTPS
-
-The dumps are also available at `https://data.commoncrawl.org/projects/web-graph-testing/v1/`, with no account or tool to install.
-The CDN in front of data.commoncrawl.org refuses any single request for more than 50 GB, so a plain `curl`, `wget`
-or `aria2c` fails with `400 Bad Request` on the `neo4j` dumps.
-Use `download.sh` instead: it downloads the file in 10 GiB chunks, and resumes where it stopped if you run it again.
-
-For the domain Web Graph:
-
-```shell
-bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-system.dump data/import/system.dump
-bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-neo4j.dump data/import/neo4j.dump
-```
-
-For the host Web Graph:
-
-```shell
-bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-system.dump data/import/system.dump
-bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-neo4j.dump data/import/neo4j.dump
-```
-
 ### Load
 
 This step turns the dump files in `data/import` into a neo4j database. Note that the database will be about 2.5X the size of the dump.
