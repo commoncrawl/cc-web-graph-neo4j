@@ -101,58 +101,49 @@ However, the loaded database is about 2.5-3 times the dump size, and this may in
 
 ### Download
 
-The dumps are very large and we recommend to use the [huggingface hub CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli).
+The dumps are stored in the public Hugging Face bucket
+[commoncrawl/web-graph-testing-v1](https://huggingface.co/buckets/commoncrawl/web-graph-testing-v1).
+We recommend downloading them with the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli)
+(use a recent version: `hf update` upgrades it).
+
+The commands below save the dumps straight into `data/import`, renamed to `system.dump` and `neo4j.dump`:
+`neo4j-admin` looks for `<database name>.dump` in the folder it loads from.
 
 #### Domain Web Graph
 
-```
-hf download --repo-type dataset commoncrawl/web-graph-testing-v1 --include "cc-main-2025-oct-nov-dec-domain*"
+```shell
+hf cp hf://buckets/commoncrawl/web-graph-testing-v1/cc-main-2025-oct-nov-dec-domain-system.dump data/import/system.dump
+hf cp hf://buckets/commoncrawl/web-graph-testing-v1/cc-main-2025-oct-nov-dec-domain-neo4j.dump data/import/neo4j.dump
 ```
 
 or from inside AWS:
 
-```
-s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-system.dump
-s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-neo4j.dump
+```shell
+aws s3 cp s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-system.dump data/import/system.dump
+aws s3 cp s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-neo4j.dump data/import/neo4j.dump
 ```
 
 #### Host Web Graph
 
-```
-hf download --repo-type dataset commoncrawl/web-graph-testing-v1 --include "cc-main-2025-oct-nov-dec-host*"
+```shell
+hf cp hf://buckets/commoncrawl/web-graph-testing-v1/cc-main-2025-oct-nov-dec-host-system.dump data/import/system.dump
+hf cp hf://buckets/commoncrawl/web-graph-testing-v1/cc-main-2025-oct-nov-dec-host-neo4j.dump data/import/neo4j.dump
 ```
 
 or from inside AWS:
 
-```
-s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-system.dump
-s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-neo4j.dump
+```shell
+aws s3 cp s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-system.dump data/import/system.dump
+aws s3 cp s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-neo4j.dump data/import/neo4j.dump
 ```
 
 ### Load
 
-This step turns the dump files into a neo4j database. Note that the database will be about 2.5X the size of the dump.
+This step turns the dump files in `data/import` into a neo4j database. Note that the database will be about 2.5X the size of the dump.
 
 > [!NOTE]
 > The dumps were created with neo4j 2025.11.2, which is the version `create.sh` uses.
 > If you use a different neo4j version, loading the dumps may fail or require a migration.
-
-Move the dumps into the import directory, renaming them to `system.dump` and `neo4j.dump`
-(`neo4j-admin` looks for `<database name>.dump` in the folder it loads from).
-
-For the domain Web Graph:
-
-```shell
-mv cc-main-2025-oct-nov-dec-domain-system.dump data/import/system.dump
-mv cc-main-2025-oct-nov-dec-domain-neo4j.dump data/import/neo4j.dump
-```
-
-For the host Web Graph:
-
-```shell
-mv cc-main-2025-oct-nov-dec-host-system.dump data/import/system.dump
-mv cc-main-2025-oct-nov-dec-host-neo4j.dump data/import/neo4j.dump
-```
 
 > [!IMPORTANT]
 > Load and dump operations should always be performed with Neo4J in offline mode, or stopped.
@@ -168,7 +159,7 @@ docker stop web-graph-neo4j
 ```
 
 At this point, you should see the unpacked database in `data/neo4j_db`. If you like, you can now remove the 2 dump files
-in import/
+in `data/import`.
 
 ### Use
 
