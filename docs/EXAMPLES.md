@@ -1,6 +1,6 @@
 # Example queries
 
-Once neo4j is running (see the [README](README.md)), you can try the queries below in the neo4j browser
+Once neo4j is running (see the [README](../README.md)), you can try the queries below in the neo4j browser
 at http://localhost:7474/.
 You can use them as-is, or change them to explore different domains.
 

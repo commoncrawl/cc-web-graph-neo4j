@@ -228,7 +228,7 @@ Example node of the domain Web Graph:
 | host_parts | ["com", "microsoft"]                            |
 | id         | "105638887"                                     |
 
-See [example.md](example.md) for queries you can run on the graph.
+See [docs/EXAMPLES.md](docs/EXAMPLES.md) for queries you can run on the graph.
 
 ## Credits
 
