@@ -25,7 +25,3 @@ indent_style = space
 indent_size = 4
 trim_trailing_whitespace = true
 # Why not keeping double space as breakline in markdown: https://github.com/mattcone/markdown-guide/blob/master/_basic-syntax/line-breaks.md#line-break-best-practices
-
-[*.rs]
-max_line_length = 100
-trim_trailing_whitespace = true
