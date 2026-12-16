@@ -127,6 +127,10 @@ s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-neo
 
 This step turns the dump files into a neo4j database. Note that the database will be about 2.5X the size of the dump.
 
+> [!NOTE]
+> The dumps were created with neo4j 2025.11.2, which is the version `create.sh` uses.
+> If you use a different neo4j version, loading the dumps may fail or require a migration.
+
 Move the dumps into the import directory, renaming them to `system.dump` and `neo4j.dump`
 (`neo4j-admin` looks for `<database name>.dump` in the folder it loads from).
 
