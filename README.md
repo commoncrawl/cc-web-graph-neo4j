@@ -35,7 +35,7 @@ These papers give good examples of what web graphs are useful for:
 
 ## Hardware Requirements
 
-We recommend 2–4 CPU cores or more, 16–32 GB of memory, and ample storage -- 512GB to 1TB.
+We recommend 2–4 CPU cores or more, 16–32 GB of memory, and ample storage: 512 GB to 1 TB.
 
 ## Docker container
 
@@ -43,10 +43,16 @@ These instructions set up a neo4j image inside a docker container.
 The container is configured to accept exec operations as described in this README.
 
 ```
-mkdir -p data/neo4j_db data/import data/export logs plugins
-PW=asdfasdf CONAME=web-graph-neo4j bash create.sh
+bash create.sh
 docker stop web-graph-neo4j
 ```
+
+`create.sh` creates the local directories it needs and a container named `web-graph-neo4j`.
+To use another name, run `CONAME=my-name bash create.sh` and replace `web-graph-neo4j` in the commands below.
+
+> [!NOTE]
+> The neo4j ports (7474 and 7687) are only reachable from the machine running the container.
+> If neo4j runs on a remote server, open an SSH tunnel to reach it, e.g. `ssh -L 7474:localhost:7474 -L 7687:localhost:7687 user@server`.
 
 > [!IMPORTANT]
 > Buglet: `logs/`, `data/neo4j_db` end up owned by user:group 7474:7474
@@ -84,9 +90,9 @@ Our pre-made neo4j format web graphs are stored as neo4j dump files.
 To use them, you have to download the dumps and then load them.
 
 > [!TIP]
-> Consider allocating around 500Gb-700Gb at max, for the whole process (the dump can be removed after loading it).
+> Consider allocating around 500–700 GB at max, for the whole process (the dump can be removed after loading it).
 
-The dump for the domain Web Graph is ~100Gb and for the host Web Graph is 180Gb.
+The dump for the domain Web Graph is ~100 GB and for the host Web Graph is ~180 GB.
 However, the loaded database is about 2.5-3 times the dump size, and this may increase when creating more indexes.
 
 > [!IMPORTANT]
@@ -177,8 +183,7 @@ After, you can access it with a browser at http://localhost:7474/
 
 #### Login credentials
 
-Users and passwords are stored in the `system` database, so after loading `system.dump` they come from the dump,
-not from the `PW` value you passed to `create.sh`.
+Users and passwords are stored in the `system` database, so after loading `system.dump` they come from the dump.
 Try logging in with user `neo4j` and password `neo4j`: if it is accepted, the browser asks you to choose a new password.
 
 If that login fails, reset the password by temporarily disabling authentication:
@@ -203,9 +208,18 @@ The web dashboard looks like:
   <img src="images/dashboard_eg.jpg" alt="You might see a dashboard enabled to play with" width="800"/>
 </p>
 
-## Type of Nodes
+## Graph schema
 
-Example Node details of `host-level` or `domain-level` Web Graph (Note: `num_hosts` is only provided in `domain-level`):
+Each host (or domain) is a node with the label `Node`, and each link between two of them is a relationship of
+type `LINKS_TO`, pointing from the linking node to the linked one.
+
+Nodes have these properties:
+
+- `id`: the node identifier in the original Web Graph
+- `host_parts`: the host (or domain) name split on dots, in reverse order: `commoncrawl.org` is `["org", "commoncrawl"]`
+- `num_hosts`: the number of hosts in the domain (domain Web Graph only)
+
+Example node of the domain Web Graph:
 
 | Key        | Value                                           |
 |--------------|--------------------------------------------------|
@@ -213,6 +227,8 @@ Example Node details of `host-level` or `domain-level` Web Graph (Note: `num_hos
 | num_hosts  | 2365                                            |
 | host_parts | ["com", "microsoft"]                            |
 | id         | "105638887"                                     |
+
+See [example.md](example.md) for queries you can run on the graph.
 
 ## Credits
 
@@ -223,10 +239,14 @@ on [neo4j](https://github.com/neo4j/neo4j).
 ## Contributing
 
 We'd love to hear from you.
-Feedback and code contributions are mostly welcome!
+Feedback and code contributions are most welcome!
 
 For example, let us know whether the instructions ran end-to-end on your machine, don't forget to note OS, RAM, disk,
 and the Web Graph release you used.
-Should you have ideas of analysis or queries you would like ot run on the Web Graph, please them our way as well and we
+Should you have ideas of analysis or queries you would like to run on the Web Graph, please send them our way as well and we
 will be delighted to help you.
+
+## License
+
+This project is licensed under the [Apache License 2.0](LICENSE).
 
