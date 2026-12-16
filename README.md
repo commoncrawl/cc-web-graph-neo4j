@@ -7,8 +7,8 @@ a web graph covering the previous 3 crawls.
 
 These graphs are computed by the [WebGraph Framework](https://webgraph.di.unimi.it/). Historically CCF only distributed these graphs in a
 not-commonly-used format.
-This repo contains both instructions for using the graphs in neo4j form, and also code to convert from Web Graph
-Framework format to neo4j.
+This repo contains instructions for downloading and using the graphs in neo4j form.
+The code to convert from the WebGraph Framework format to neo4j is not published yet.
 
 ## Status
 
@@ -127,11 +127,21 @@ s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-neo
 
 This step turns the dump files into a neo4j database. Note that the database will be about 2.5X the size of the dump.
 
-Move the dumps in the import directory:
+Move the dumps into the import directory, renaming them to `system.dump` and `neo4j.dump`
+(`neo4j-admin` looks for `<database name>.dump` in the folder it loads from).
+
+For the domain Web Graph:
 
 ```shell
 mv cc-main-2025-oct-nov-dec-domain-system.dump data/import/system.dump
 mv cc-main-2025-oct-nov-dec-domain-neo4j.dump data/import/neo4j.dump
+```
+
+For the host Web Graph:
+
+```shell
+mv cc-main-2025-oct-nov-dec-host-system.dump data/import/system.dump
+mv cc-main-2025-oct-nov-dec-host-neo4j.dump data/import/neo4j.dump
 ```
 
 > [!IMPORTANT]
@@ -159,7 +169,28 @@ docker start web-graph-neo4j
 docker exec web-graph-neo4j neo4j start
 ```
 
-After, you can access it with a browser at https://localhost:7474/
+After, you can access it with a browser at http://localhost:7474/
+
+#### Login credentials
+
+Users and passwords are stored in the `system` database, so after loading `system.dump` they come from the dump,
+not from the `PW` value you passed to `create.sh`.
+Try logging in with user `neo4j` and password `neo4j`: if it is accepted, the browser asks you to choose a new password.
+
+If that login fails, reset the password by temporarily disabling authentication:
+
+```shell
+docker exec web-graph-neo4j neo4j stop
+docker exec web-graph-neo4j bash -c "echo 'dbms.security.auth_enabled=false' >> conf/neo4j.conf"
+docker exec web-graph-neo4j neo4j start
+# wait until neo4j is up (check with: docker exec web-graph-neo4j neo4j status), then:
+docker exec web-graph-neo4j cypher-shell -d system "ALTER USER neo4j SET PASSWORD 'your-new-password' CHANGE NOT REQUIRED;"
+docker exec web-graph-neo4j neo4j stop
+docker exec web-graph-neo4j sed -i '/^dbms.security.auth_enabled=false$/d' conf/neo4j.conf
+docker exec web-graph-neo4j neo4j start
+```
+
+Then log in with user `neo4j` and the password you just set.
 
 If you want to run scripts against neo4j, write the output into /export
 
