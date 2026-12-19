@@ -231,6 +231,11 @@ Nodes have these properties:
 - `host_parts`: the host (or domain) name split on dots, in reverse order: `commoncrawl.org` is `["org", "commoncrawl"]`
 - `num_hosts`: the number of hosts in the domain (domain Web Graph only)
 
+> [!IMPORTANT]
+> In these dumps (`cc-main-2025-oct-nov-dec`) the leading `www.` of a host name is stripped. Starting with the January 2026
+> Web Graph release, it is preserved: `www.subdomain.example.com` becomes `com.example.subdomain.www`.
+> See the [issue report](https://github.com/commoncrawl/cc-pyspark/issues/56) for further details.
+
 Example node of the domain Web Graph:
 
 | Key        | Value                                           |
