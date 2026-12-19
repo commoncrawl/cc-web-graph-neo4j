@@ -106,6 +106,13 @@ The dumps are stored in the public Hugging Face bucket
 We recommend downloading them with the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli)
 (use a recent version: `hf update` upgrades it).
 
+The dumps are also available over HTTPS at `https://data.commoncrawl.org/projects/web-graph-testing/v1/`, with no account or tool to install.
+The CDN in front of data.commoncrawl.org refuses any single request for more than 50 GB, so a plain `curl`, `wget`
+or `aria2c` fails with `400 Bad Request` on the `neo4j` dumps.
+Use `download.sh` instead: it downloads the file in 10 GiB chunks, and resumes where it stopped if you run it again.
+
+From inside AWS, you can also copy them from S3 with the AWS CLI.
+
 The commands below save the dumps straight into `data/import`, renamed to `system.dump` and `neo4j.dump`:
 `neo4j-admin` looks for `<database name>.dump` in the folder it loads from.
 
@@ -114,6 +121,13 @@ The commands below save the dumps straight into `data/import`, renamed to `syste
 ```shell
 hf cp hf://buckets/commoncrawl/web-graph-testing-v1/cc-main-2025-oct-nov-dec-domain-system.dump data/import/system.dump
 hf cp hf://buckets/commoncrawl/web-graph-testing-v1/cc-main-2025-oct-nov-dec-domain-neo4j.dump data/import/neo4j.dump
+```
+
+or over HTTPS:
+
+```shell
+bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-system.dump data/import/system.dump
+bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-neo4j.dump data/import/neo4j.dump
 ```
 
 or from inside AWS:
@@ -130,32 +144,18 @@ hf cp hf://buckets/commoncrawl/web-graph-testing-v1/cc-main-2025-oct-nov-dec-hos
 hf cp hf://buckets/commoncrawl/web-graph-testing-v1/cc-main-2025-oct-nov-dec-host-neo4j.dump data/import/neo4j.dump
 ```
 
+or over HTTPS:
+
+```shell
+bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-system.dump data/import/system.dump
+bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-neo4j.dump data/import/neo4j.dump
+```
+
 or from inside AWS:
 
 ```shell
 aws s3 cp s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-system.dump data/import/system.dump
 aws s3 cp s3://commoncrawl/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-neo4j.dump data/import/neo4j.dump
-```
-
-#### Over HTTPS
-
-The dumps are also available at `https://data.commoncrawl.org/projects/web-graph-testing/v1/`, with no account or tool to install.
-The CDN in front of data.commoncrawl.org refuses any single request for more than 50 GB, so a plain `curl`, `wget`
-or `aria2c` fails with `400 Bad Request` on the `neo4j` dumps.
-Use `download.sh` instead: it downloads the file in 10 GiB chunks, and resumes where it stopped if you run it again.
-
-For the domain Web Graph:
-
-```shell
-bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-system.dump data/import/system.dump
-bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-domain-neo4j.dump data/import/neo4j.dump
-```
-
-For the host Web Graph:
-
-```shell
-bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-system.dump data/import/system.dump
-bash download.sh https://data.commoncrawl.org/projects/web-graph-testing/v1/cc-main-2025-oct-nov-dec-host-neo4j.dump data/import/neo4j.dump
 ```
 
 ### Load
