@@ -232,7 +232,10 @@ Nodes have these properties:
 - `num_hosts`: the number of hosts in the domain (domain Web Graph only)
 
 > [!IMPORTANT]
-> In these dumps (`cc-main-2025-oct-nov-dec`) the leading `www.` of a host name is stripped. Starting with the [January 2026 Web Graph release](https://www.commoncrawl.org/blog/host--and-domain-level-web-graphs-november-december-2025-and-january-2026), it is preserved: `www.subdomain.example.com` becomes `com.example.subdomain.www`. We are considering publishing both versions, nevertheless, if you have opinions or needs, please make sure you do let us know. 
+> In these dumps (`cc-main-2025-oct-nov-dec`) the leading `www.` of a host name is stripped in the host graph.
+> We changed the folding to preserve the `www` starting with the [January 2026 Web Graph release](https://www.commoncrawl.org/blog/host--and-domain-level-web-graphs-november-december-2025-and-january-2026). That is, the host name `www.subdomain.example.com` becomes `com.example.subdomain.www` in reverse domain name notation. 
+> See the [issue report](https://github.com/commoncrawl/cc-pyspark/issues/56) for further details.
+> We are considering publishing both versions, nevertheless, if you have opinions or needs, please make sure you do let us know. 
 
 Example node of the domain Web Graph:
 
