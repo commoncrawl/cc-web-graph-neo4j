@@ -232,7 +232,7 @@ Nodes have these properties:
 - `num_hosts`: the number of hosts in the domain (domain Web Graph only)
 
 > [!IMPORTANT]
-> In these dumps (`cc-main-2025-oct-nov-dec`) the leading `www.` of a host name is stripped. Starting with the [January 2026 Web Graph release](https://www.commoncrawl.org/blog/host--and-domain-level-web-graphs-november-december-2025-and-january-2026), it is preserved: `www.subdomain.example.com` becomes `com.example.subdomain.www`. 
+> In these dumps (`cc-main-2025-oct-nov-dec`) the leading `www.` of a host name is stripped. Starting with the [January 2026 Web Graph release](https://www.commoncrawl.org/blog/host--and-domain-level-web-graphs-november-december-2025-and-january-2026), it is preserved: `www.subdomain.example.com` becomes `com.example.subdomain.www`. We are considering publishing both versions, nevertheless, if you have opinions or needs, please make sure you do let us know. 
 
 Example node of the domain Web Graph:
 
@@ -249,7 +249,7 @@ See [docs/EXAMPLES.md](docs/EXAMPLES.md) for queries you can run on the graph.
 
 Our data originates from The [Web Graph](https://commoncrawl.org/web-graphs), and the insights align
 with [Web Graph Statistics](https://commoncrawl.github.io/cc-webgraph-statistics/); the project presents results
-on [neo4j](https://github.com/neo4j/neo4j).
+on [neo4j](https://github.com/neo4j/neo4j). 
 
 ## Contributing
 
